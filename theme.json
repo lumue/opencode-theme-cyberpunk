@@ -1,10 +1,9 @@
 {
   "$schema": "https://opencode.ai/theme.json",
   "base": {
-    "categorical": ["accent", "purple", "cyan", "blue"],
     "text": {
       "base": "$hue.cyan.300",
-      "muted": "$hue.cyan.600",
+      "muted": "$hue.cyan.700",
       "faint": "$hue.cyan.800",
       "action": {
         "primary": {
@@ -20,9 +19,27 @@
           "$hovered": "$hue.red.300"
         }
       },
-      "form": {
+      "formfield": {
         "base": "$hue.cyan.200",
         "$hovered": "$hue.cyan.100"
+      },
+      "feedback": {
+        "error": {
+          "base": "$hue.red.300",
+          "muted": "$hue.red.700"
+        },
+        "warning": {
+          "base": "$hue.orange.300",
+          "muted": "$hue.orange.700"
+        },
+        "success": {
+          "base": "$hue.green.300",
+          "muted": "$hue.green.700"
+        },
+        "info": {
+          "base": "$hue.cyan.300",
+          "muted": "$hue.cyan.700"
+        }
       }
     },
     "background": {
@@ -33,29 +50,58 @@
         "max": "$hue.neutral.600"
       },
       "action": {
-        "primary": { "base": "$hue.magenta.700" },
+        "primary": { "base": "$hue.magenta.800" },
         "secondary": { "base": "$hue.blue.800" },
         "destructive": { "base": "$hue.red.900" }
       },
-      "form": {
+      "formfield": {
         "base": "$hue.neutral.800",
         "$hovered": "$hue.neutral.700"
+      },
+      "feedback": {
+        "error": { "base": "$hue.red.900" },
+        "warning": { "base": "$hue.orange.900" },
+        "success": { "base": "$hue.green.900" },
+        "info": { "base": "$hue.cyan.900" }
       }
     },
     "border": {
       "base": "$hue.neutral.700"
     },
     "scrollbar": {
-      "base": "$hue.neutral.700",
-      "thumb": "$hue.neutral.500"
+      "base": "$hue.neutral.700"
+    },
+    "diff": {
+      "text": {
+        "added": "$hue.green.300",
+        "removed": "$hue.red.300",
+        "context": "$hue.neutral.400",
+        "hunkHeader": "$hue.yellow.300"
+      },
+      "background": {
+        "added": "$hue.green.900",
+        "removed": "$hue.red.900",
+        "context": "$hue.neutral.800"
+      },
+      "highlight": {
+        "added": "$hue.green.200",
+        "removed": "$hue.red.200"
+      },
+      "lineNumber": {
+        "text": "$hue.neutral.500",
+        "background": {
+          "added": "$hue.green.900",
+          "removed": "$hue.red.900"
+        }
+      }
     },
     "syntax": {
       "comment": "$hue.purple.400",
       "keyword": "$hue.magenta.300",
       "function": "$hue.magenta.200",
       "variable": "$hue.cyan.200",
-      "string": "$hue.green.300",
-      "number": "$hue.orange.200",
+      "string": "$hue.orange.200",
+      "number": "$hue.orange.300",
       "type": "$hue.yellow.300",
       "operator": "$hue.cyan.100",
       "punctuation": "$hue.neutral.300"
@@ -76,13 +122,7 @@
       "imageText": "$hue.green.300",
       "codeBlock": "$hue.green.300"
     },
-    "diff": {
-      "added": "$hue.green.300",
-      "removed": "$hue.red.300",
-      "context": "$hue.neutral.400",
-      "highlight": "$hue.yellow.300",
-      "lineNumber": "$hue.neutral.500"
-    }
+    "categorical": ["accent", "purple", "cyan", "blue"]
   },
   "dark": {
     "hue": {
@@ -113,8 +153,8 @@
       },
       "cyan": {
         "100": "#80ffff", "200": "#4dffff", "300": "#1affff",
-        "400": "#00ffff", "500": "#00cccc", "600": "#009999",
-        "700": "#006666", "800": "#003333", "900": "#001a1a"
+        "400": "#0abdc6", "500": "#099aa2", "600": "#077a80",
+        "700": "#055b60", "800": "#033d41", "900": "#001f21"
       },
       "blue": {
         "100": "#80b3ff", "200": "#4d80ff", "300": "#1a4dff",
@@ -134,7 +174,7 @@
       "neutral": {
         "100": "#e6e6e6", "200": "#bfbfbf", "300": "#999999",
         "400": "#737373", "500": "#4d4d4d", "600": "#262626",
-        "700": "#141414", "800": "#080808", "900": "#000b1e"
+        "700": "#141414", "800": "#060c18", "900": "#000b1e"
       },
       "accent": "$hue.magenta",
       "interactive": "$hue.magenta"

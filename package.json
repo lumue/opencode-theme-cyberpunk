@@ -1,0 +1,28 @@
+{
+  "name": "opencode-theme-cyberpunk",
+  "version": "1.0.0",
+  "description": "Cyberpunk Neon theme for opencode — a dark neon palette (#ea00d9 magenta, #0abdc6 cyan, #000b1e dark base) based on the cyberpunk-neon colorscheme.",
+  "type": "module",
+  "files": [
+    "theme.json",
+    "bin",
+    "README.md"
+  ],
+  "bin": {
+    "opencode-theme-cyberpunk": "./bin/install-theme.mjs"
+  },
+  "scripts": {
+    "install-theme": "node bin/install-theme.mjs"
+  },
+  "keywords": [
+    "opencode",
+    "theme",
+    "cyberpunk",
+    "neon"
+  ],
+  "license": "CC-BY-SA-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://forgejo.local.lumue.net/lumue-net/opencode-theme-cyberpunk.git"
+  }
+}

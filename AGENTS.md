@@ -17,6 +17,9 @@
 ## Commit identity
 - When committing, use the agent's name as identity: `opencode@lumue.net` in opencode; `pi@lumue.net` in pi.
 
+## Theme
+- `theme.json` uses the cyberpunk-neon palette (`#ea00d9` magenta, `#0abdc6` cyan, `#000b1e` dark base). Install from git: clone repo, copy `theme.json` to `~/.config/opencode/themes/` (or `.opencode/themes/` for project-local), then select via `/themes`.
+
 ## What an agent would miss without this
 - There is no executable toolchain — don't invent build/test commands.
 - Theme assets are only referenced by URL; don't assume local source/theme files exist.

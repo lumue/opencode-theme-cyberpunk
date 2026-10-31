@@ -4,6 +4,11 @@
 - Theme repo for opencode. Only tracked file is `README.md`; `AGENTS.md` is the only added instruction file.
 - Colorscheme reference: https://github.com/roboron3042/cyberpunk-neon (no code copied here).
 
+## Forgejo / origin
+- Instance: `https://forgejo.local.lumue.net/`
+- Repo URL: `https://forgejo.local.lumue.net/lumue-net/opencode-theme-cyberpunk` (org `lumue-net`; `lumue` does not exist as an org/user there).
+- Push requires `FORGEJO_TOKEN` auth (set in remote URL); don't assume anonymous push works.
+
 ## Verified state (current repo contents)
 - One commit exists (`5208d14`: AGENTS.md + README.md); pushed to `origin/main` on `lumue-net/opencode-theme-cyberpunk`.
 - No build, test, lint, formatter, typecheck, or codegen config present.

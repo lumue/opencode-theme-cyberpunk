@@ -17,15 +17,17 @@ full 9-step hue scales). It validates against the same parser opencode uses
 
 ## Install (npm)
 
+Install from the forgejo git repo (verified working):
+
 ```sh
 npm install git+https://forgejo.local.lumue.net/lumue-net/opencode-theme-cyberpunk.git
 npx opencode-theme-cyberpunk
 ```
 
-or without installing anything:
+or as a one-liner (verified working):
 
 ```sh
-npx opencode-theme-cyberpunk@git+https://forgejo.local.lumue.net/lumue-net/opencode-theme-cyberpunk.git
+npx -y git+https://forgejo.local.lumue.net/lumue-net/opencode-theme-cyberpunk.git
 ```
 
 Installing from an npm registry (once published), works the same:

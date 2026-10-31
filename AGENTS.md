@@ -10,9 +10,10 @@
 - Push requires `FORGEJO_TOKEN` auth (set in remote URL); don't assume anonymous push works.
 
 ## Verified state (current repo contents)
-- `theme.json` is the theme, validated `VALID` by the authoritative parser (`parseThemeDocument` from `@opencode/theme@2.2.5`); resolves only mode `dark`.
-- `bin/install-theme.mjs` copies `theme.json` to `$XDG_CONFIG_HOME/opencode/themes/cyberpunk-neon.json` (falls back to `~/.config/opencode/themes/`).
-- `package.json` exposes it as bin `opencode-theme-cyberpunk` and script `npm run install-theme`; verified working locally.
+- `theme.json` is the theme, validated `VALID` by the authoritative parser (`parseThemeDocument` from `@opencode/theme@2.2.5`); resolves only mode `dark`. Single source of truth — no committed copies under `.opencode/`.
+- `bin/install-theme.mjs` copies `theme.json` to `$XDG_CONFIG_HOME/opencode/themes/cyberpunk-neon.json` (falls back to `~/.config/opencode/themes/`); looks for `theme.json` at package root (`../` from `bin/`), then cwd.
+- `package.json` exposes bin `opencode-theme-cyberpunk` and script `npm run install-theme`. End-to-end verified: `npm install git+https://forgejo.local.lumue.net/lumue-net/opencode-theme-cyberpunk.git` + `npx opencode-theme-cyberpunk`, and `npx -y git+https://…` (anonymous git read works).
+- opencode only re-discovers themes at TUI boot or on `SIGUSR2` — after (re)installing, `kill -SIGUSR2 <tui-pid>` or restart the TUI.
 - npm/git install instructions live in `README.md`.
 
 ## Commit identity

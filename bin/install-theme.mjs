@@ -7,9 +7,13 @@ const targetDir = join(configHome, "opencode", "themes");
 const target = join(targetDir, "cyberpunk-neon.json");
 
 let source;
-for (const base of [import.meta.dirname, process.cwd()]) {
-  if (!base) continue;
-  const candidate = join(base, "theme.json");
+const candidates = [
+  // package root when run from node_modules/<pkg>/bin/ (npm install)
+  join(import.meta.dirname, "..", "theme.json"),
+  join(import.meta.dirname, "theme.json"),
+  join(process.cwd(), "theme.json"),
+];
+for (const candidate of candidates) {
   if (existsSync(candidate)) { source = candidate; break; }
 }
 if (!source) {

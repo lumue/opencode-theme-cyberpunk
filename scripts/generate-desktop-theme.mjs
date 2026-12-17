@@ -10,7 +10,11 @@ function buildDesktopTheme(theme) {
     $schema: SCHEMA,
     name: "Cyberpunk Neon",
     id: "cyberpunk-neon",
-    light: { palette: lightPalette(theme) },
+    light: {
+      palette: lightPalette(theme),
+      overrides: lightOverrides(theme),
+      v2Overrides: lightV2Overrides(theme),
+    },
     dark: {
       palette: darkPalette(theme),
       overrides: darkOverrides(theme),
@@ -41,6 +45,8 @@ export function resolveToken(theme, path) {
   if (typeof node !== "string") throw new Error(`base token ${path} is not a color reference`);
   return resolveHue(theme, node);
 }
+
+const WHITE = "#ffffff";
 
 function parseHex(value) {
   const hex = value.replace(/^#/, "");
@@ -289,9 +295,108 @@ export const DARK_V2_OVERRIDES = {
   "v2-state-border-info": "text.feedback.info.muted",
 };
 
-function mapTokens(theme, mapping) {
+// Light-mode ("daylight neon") token specs. Each spec selects a darker shade
+// of a TUI hue for ink/accents or tints a hue toward white for pale cyan
+// surfaces and diff/feedback backgrounds, so the light variant still derives
+// every value from theme.json.
+const hue = (family, step) => ({ hue: [family, step] });
+const tint = (family, step, weight) => ({ hue: [family, step], mix: [WHITE, weight] });
+
+export const LIGHT_TOKEN_SPECS = {
+  // Pale cyan-tinted surfaces.
+  "background.base": tint("cyan", "400", 0.92),
+  "background.raised.base": tint("cyan", "400", 0.86),
+  "background.raised.high": tint("cyan", "400", 0.79),
+  "background.raised.max": tint("cyan", "400", 0.72),
+  "background.action.primary.base": tint("magenta", "400", 0.86),
+  "background.formfield.base": tint("cyan", "400", 0.9),
+  "background.formfield.$hovered": tint("cyan", "400", 0.84),
+
+  // Dark cyan ink and magenta actions.
+  "text.base": hue("cyan", "900"),
+  "text.muted": hue("cyan", "700"),
+  "text.faint": tint("cyan", "700", 0.1),
+  "text.action.primary.base": hue("magenta", "500"),
+  "text.action.primary.$hovered": hue("magenta", "600"),
+
+  // Borders and scrollbars.
+  "border.base": tint("cyan", "600", 0.6),
+
+  // Feedback tones and their pale backgrounds.
+  "text.feedback.error.base": hue("red", "600"),
+  "text.feedback.error.muted": hue("red", "700"),
+  "text.feedback.warning.base": hue("orange", "700"),
+  "text.feedback.warning.muted": hue("orange", "800"),
+  "text.feedback.success.base": hue("green", "700"),
+  "text.feedback.success.muted": hue("green", "800"),
+  "text.feedback.info.base": hue("cyan", "700"),
+  "text.feedback.info.muted": hue("cyan", "800"),
+  "background.feedback.error.base": tint("red", "300", 0.88),
+  "background.feedback.warning.base": tint("orange", "300", 0.88),
+  "background.feedback.success.base": tint("green", "300", 0.88),
+  "background.feedback.info.base": tint("cyan", "300", 0.88),
+
+  // Syntax: readable darker shades that keep the TUI hue families distinct.
+  "syntax.comment": hue("purple", "600"),
+  "syntax.keyword": hue("magenta", "600"),
+  "syntax.function": hue("magenta", "500"),
+  "syntax.variable": hue("cyan", "800"),
+  "syntax.string": hue("orange", "700"),
+  "syntax.number": hue("orange", "800"),
+  "syntax.type": hue("yellow", "700"),
+  "syntax.operator": hue("cyan", "700"),
+  "syntax.punctuation": hue("neutral", "500"),
+
+  // Diffs.
+  "diff.text.added": hue("green", "700"),
+  "diff.text.removed": hue("red", "600"),
+  "diff.text.context": hue("neutral", "500"),
+  "diff.text.hunkHeader": hue("yellow", "700"),
+  "diff.text.added.strong": hue("green", "800"),
+  "diff.text.removed.strong": hue("red", "800"),
+  "diff.background.added": tint("green", "300", 0.88),
+  "diff.background.removed": tint("red", "300", 0.88),
+  "diff.background.context": tint("cyan", "400", 0.9),
+  "diff.highlight.added": tint("green", "300", 0.7),
+  "diff.highlight.removed": tint("red", "300", 0.7),
+  "diff.lineNumber.text": hue("neutral", "500"),
+
+  // Markdown.
+  "markdown.text": hue("cyan", "800"),
+  "markdown.heading": hue("magenta", "600"),
+  "markdown.link": hue("cyan", "700"),
+  "markdown.linkText": hue("cyan", "800"),
+  "markdown.code": hue("green", "700"),
+  "markdown.blockQuote": hue("purple", "600"),
+  "markdown.emphasis": hue("yellow", "700"),
+  "markdown.strong": hue("yellow", "800"),
+  "markdown.horizontalRule": hue("neutral", "400"),
+  "markdown.listItem": hue("cyan", "700"),
+  "markdown.listEnumeration": hue("magenta", "500"),
+  "markdown.image": hue("green", "700"),
+  "markdown.imageText": hue("green", "800"),
+  "markdown.codeBlock": hue("green", "700"),
+};
+
+export function resolveLightToken(theme, path) {
+  const spec = LIGHT_TOKEN_SPECS[path];
+  if (!spec) throw new Error(`theme.json has no light token mapping: ${path}`);
+  const value = resolveHue(theme, `$hue.${spec.hue[0]}.${spec.hue[1]}`);
+  return spec.mix ? mix(value, spec.mix[0], spec.mix[1]) : value;
+}
+
+export const LIGHT_OVERRIDES = {
+  ...DARK_OVERRIDES,
+  // Light highlight text uses a darker shade than the pale highlight surface.
+  "text-diff-add-strong": "diff.text.added.strong",
+  "text-diff-delete-strong": "diff.text.removed.strong",
+};
+
+export const LIGHT_V2_OVERRIDES = { ...DARK_V2_OVERRIDES };
+
+function mapTokens(theme, mapping, resolveColor = resolveToken) {
   return Object.fromEntries(
-    Object.entries(mapping).map(([key, path]) => [key, resolveToken(theme, path)]),
+    Object.entries(mapping).map(([key, path]) => [key, resolveColor(theme, path)]),
   );
 }
 
@@ -307,15 +412,27 @@ function darkV2Overrides(theme) {
   return mapTokens(theme, DARK_V2_OVERRIDES);
 }
 
+function lightOverrides(theme) {
+  return mapTokens(theme, LIGHT_OVERRIDES, resolveLightToken);
+}
+
+function lightV2Overrides(theme) {
+  return mapTokens(theme, LIGHT_V2_OVERRIDES, resolveLightToken);
+}
+
 function lightPalette(theme) {
   return {
-    neutral: mix(resolveHue(theme, "$hue.cyan.400"), "#ffffff", 0.88),
+    neutral: mix(resolveHue(theme, "$hue.cyan.400"), WHITE, 0.88),
     ink: resolveHue(theme, "$hue.cyan.900"),
     primary: resolveHue(theme, "$hue.magenta.500"),
+    accent: resolveHue(theme, "$hue.magenta.600"),
+    interactive: resolveHue(theme, "$hue.magenta.500"),
     success: resolveHue(theme, "$hue.green.700"),
     warning: resolveHue(theme, "$hue.orange.700"),
     error: resolveHue(theme, "$hue.red.600"),
     info: resolveHue(theme, "$hue.cyan.700"),
+    diffAdd: resolveHue(theme, "$hue.green.700"),
+    diffDelete: resolveHue(theme, "$hue.red.600"),
   };
 }
 

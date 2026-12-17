@@ -38,6 +38,8 @@ npm install -g opencode-theme-cyberpunk
 opencode-theme-cyberpunk
 ```
 
+The installer automatically copies the TUI theme into place and registers the package as a plugin in your OpenCode Desktop configuration (`~/.config/opencode/opencode.json`).
+
 ## Install (git clone / manual copy)
 
 ```sh
@@ -45,9 +47,6 @@ git clone https://forgejo.local.lumue.net/lumue-net/opencode-theme-cyberpunk
 mkdir -p ~/.config/opencode/themes
 cp opencode-theme-cyberpunk/theme.json ~/.config/opencode/themes/cyberpunk-neon.json
 ```
-
-For a project-local theme, copy it to `.opencode/themes/cyberpunk-neon.json` inside
-the project instead.
 
 Or run the installer straight from a clone:
 
@@ -57,35 +56,33 @@ cd opencode-theme-cyberpunk
 npm run install-theme
 ```
 
-## Select the theme
+## Configuration & Reload Behavior
 
-Open the opencode TUI, press `Ctrl+P`, select **Open settings**, open **Theme**
-(or run `/themes`), and pick **cyberpunk-neon**. You can also set it in
-`~/.config/opencode/cli.json`:
+OpenCode uses two separate configuration surfaces for the terminal UI (TUI) and OpenCode Desktop:
 
-```json
-{
-  "theme": {
-    "name": "cyberpunk-neon",
-    "mode": "dark"
+### 1. Terminal UI (TUI)
+- **Config file:** `~/.config/opencode/cli.json`
+- **Theme file location:** `~/.config/opencode/themes/cyberpunk-neon.json`
+- **Configuration:**
+  ```json
+  {
+    "theme": {
+      "name": "cyberpunk-neon",
+      "mode": "dark"
+    }
   }
-}
-```
+  ```
+- **Reload behavior:** Press `Ctrl+P` in the TUI, select **Open settings**, open **Theme** (or run `/themes`), and select **cyberpunk-neon** (or restart the TUI).
 
-## OpenCode Desktop
-
-The package also ships a Desktop GUI plugin (`./gui-experimental`) that registers
-**Cyberpunk Neon** in OpenCode Desktop. Add the package to `plugins` in your
-global `~/.config/opencode/opencode.json(c)`:
-
-```json
-{
-  "plugins": ["opencode-theme-cyberpunk"]
-}
-```
-
-Then pick **Cyberpunk Neon** in **Settings › Appearance › Theme**. The theme has
-both dark and light variants and follows the app's light/dark mode.
+### 2. OpenCode Desktop
+- **Config file:** `~/.config/opencode/opencode.json` (or `opencode.jsonc`)
+- **Configuration:**
+  ```json
+  {
+    "plugins": ["opencode-theme-cyberpunk"]
+  }
+  ```
+- **Reload behavior:** In OpenCode Desktop, go to **Settings › Appearance › Theme** and select **Cyberpunk Neon** (or reload the app window / restart Desktop). It supports both dark and light variants and follows your OS appearance mode.
 
 ## References
 

@@ -24,3 +24,17 @@
 
 ## What an agent would miss without this
 - No build/lint toolchain in this repo; the only "build" is validating `theme.json` against `@opencode/theme`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in the Forgejo tracker for `lumue-net/opencode-theme-cyberpunk`, driven through its REST API with `FORGEJO_URL`/`FORGEJO_TOKEN`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Defaults: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.

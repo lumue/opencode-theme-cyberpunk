@@ -55,13 +55,18 @@ describe("theme installer", () => {
     expect(output).toContain("already registered");
   });
 
-  test("reports when opencode.jsonc is present", () => {
+  test("automatically registers Desktop plugin in existing opencode.jsonc", () => {
     const tmp = mkdtempSync(join(tmpdir(), "opencode-installer-"));
     const opencodeDir = join(tmp, "opencode");
     mkdirSync(opencodeDir, { recursive: true });
-    writeFileSync(join(opencodeDir, "opencode.jsonc"), "{}");
+    const configPath = join(opencodeDir, "opencode.jsonc");
+    writeFileSync(configPath, '{\n    // comment\n    "model": "test"\n}\n');
 
     const output = runInstaller(tmp);
-    expect(output).toContain("OpenCode Desktop config found at");
+    expect(output).toContain("Registered Desktop plugin");
+
+    const updated = readFileSync(configPath, "utf8");
+    expect(updated).toContain("opencode-theme-cyberpunk");
+    expect(updated).toContain("// comment");
   });
 });

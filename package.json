@@ -5,14 +5,29 @@
   "type": "module",
   "files": [
     "theme.json",
+    "desktop-theme.json",
+    "src",
+    "scripts",
+    "vite.config.ts",
+    "dist",
     "bin",
     "README.md"
   ],
+  "exports": {
+    "./gui-experimental": "./dist/gui-experimental.cjs",
+    "./theme.json": "./theme.json",
+    "./package.json": "./package.json"
+  },
   "bin": {
     "opencode-theme-cyberpunk": "./bin/install-theme.mjs"
   },
   "scripts": {
-    "install-theme": "node bin/install-theme.mjs"
+    "install-theme": "node bin/install-theme.mjs",
+    "generate": "node scripts/generate-desktop-theme.mjs",
+    "build": "node scripts/generate-desktop-theme.mjs && vite build",
+    "prepare": "npm run build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [
     "opencode",
@@ -24,5 +39,17 @@
   "repository": {
     "type": "git",
     "url": "git+https://forgejo.local.lumue.net/lumue-net/opencode-theme-cyberpunk.git"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "solid-js": "^1.9.21",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vite-plugin-solid": "^2.11.17",
+    "vitest": "^5.1.2"
   }
 }

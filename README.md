@@ -1,7 +1,8 @@
 # opencode-theme-cyberpunk
 
 A [Cyberpunk Neon](https://github.com/roboron3042/cyberpunk-neon) theme for
-[opencode](https://opencode.ai). Dark-only palette:
+[opencode](https://opencode.ai). The TUI theme is dark-only; the OpenCode Desktop
+variant adds a "daylight neon" light palette alongside dark:
 
 | Color | Hex | Use |
 |---|---|---|
@@ -70,6 +71,21 @@ Open the opencode TUI, press `Ctrl+P`, select **Open settings**, open **Theme**
   }
 }
 ```
+
+## OpenCode Desktop
+
+The package also ships a Desktop GUI plugin (`./gui-experimental`) that registers
+**Cyberpunk Neon** in OpenCode Desktop. Add the package to `plugins` in your
+global `~/.config/opencode/opencode.json(c)`:
+
+```json
+{
+  "plugins": ["opencode-theme-cyberpunk"]
+}
+```
+
+Then pick **Cyberpunk Neon** in **Settings › Appearance › Theme**. The theme has
+both dark and light variants and follows the app's light/dark mode.
 
 ## References
 
